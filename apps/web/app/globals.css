@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-background text-slate-100 antialiased;
+  background-image:
+    radial-gradient(circle at top right, rgba(79, 209, 224, 0.2), transparent 30%),
+    radial-gradient(circle at left center, rgba(31, 95, 169, 0.16), transparent 28%),
+    linear-gradient(180deg, rgba(10, 15, 28, 0.98), rgba(8, 11, 20, 1));
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(79, 209, 224, 0.35) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(79, 209, 224, 0.7), rgba(31, 95, 169, 0.8));
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.glass-panel {
+  @apply border border-white/10 bg-white/5 backdrop-blur-xl shadow-card;
+}
+
+.grid-background {
+  background-image: theme("backgroundImage.grid");
+  background-size: 42px 42px;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #e0f2ff 0%, #4fd1e0 45%, #71b4ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.neon-ring {
+  box-shadow: 0 0 0 1px rgba(79, 209, 224, 0.18), 0 0 28px rgba(79, 209, 224, 0.2);
+}
+
+.scroll-panel {
+  scrollbar-color: rgba(79, 209, 224, 0.7) rgba(255, 255, 255, 0.03);
+}
+
+.scroll-panel::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.scroll-panel::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(79, 209, 224, 0.85), rgba(31, 95, 169, 0.95));
+  box-shadow: 0 0 12px rgba(79, 209, 224, 0.35);
+}
+
+.scroll-panel.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(25, 181, 200, 0.95), rgba(79, 209, 224, 0.95));
+}

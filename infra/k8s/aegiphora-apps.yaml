@@ -1,0 +1,109 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aegiphora-web
+  namespace: aegiphora
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: aegiphora-web
+  template:
+    metadata:
+      labels:
+        app: aegiphora-web
+    spec:
+      containers:
+        - name: web
+          image: aegiphora/web:latest
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NEXT_PUBLIC_API_BASE_URL
+              value: http://aegiphora-api:4000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aegiphora-api
+  namespace: aegiphora
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: aegiphora-api
+  template:
+    metadata:
+      labels:
+        app: aegiphora-api
+    spec:
+      containers:
+        - name: api
+          image: aegiphora/api-gateway:latest
+          ports:
+            - containerPort: 4000
+          env:
+            - name: PORT
+              value: "4000"
+            - name: HOST
+              value: "0.0.0.0"
+            - name: AI_SERVICE_URL
+              value: http://aegiphora-ai:8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aegiphora-ai
+  namespace: aegiphora
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: aegiphora-ai
+  template:
+    metadata:
+      labels:
+        app: aegiphora-ai
+    spec:
+      containers:
+        - name: ai
+          image: aegiphora/ai-service:latest
+          ports:
+            - containerPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: aegiphora-web
+  namespace: aegiphora
+spec:
+  selector:
+    app: aegiphora-web
+  ports:
+    - port: 3000
+      targetPort: 3000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: aegiphora-api
+  namespace: aegiphora
+spec:
+  selector:
+    app: aegiphora-api
+  ports:
+    - port: 4000
+      targetPort: 4000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: aegiphora-ai
+  namespace: aegiphora
+spec:
+  selector:
+    app: aegiphora-ai
+  ports:
+    - port: 8000
+      targetPort: 8000
+

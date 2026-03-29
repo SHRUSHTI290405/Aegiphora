@@ -1,0 +1,19 @@
+{
+  "name": "aegiphora-platform",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "npm@10.9.3",
+  "workspaces": [
+    "apps/web",
+    "apps/api-gateway",
+    "packages/shared"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace @aegiphora/web run dev",
+    "dev:api": "npm --workspace @aegiphora/api-gateway run dev",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  }
+}
+
